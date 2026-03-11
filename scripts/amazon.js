@@ -58,7 +58,7 @@ document.querySelector('.js-products-grid').innerHTML = produtsHTML;
 
 document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
     button.addEventListener('click',()=>{
-    const productId =    button.dataset.productId;
+    const productId =  button.dataset.productId;
 
         let matchingItem ;
 
@@ -66,7 +66,7 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
         if(productId === item.productId){
             matchingItem = item;
         }
-    })
+    });
 
     if(matchingItem){
         matchingItem.quantity ++;
@@ -77,7 +77,14 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
         quantity :1
     });
     }
+     
+    let cartQuantity = 0;
 
-});
-    
+    cart.forEach((item)=> {
+        cartQuantity += item.quantity;
     });
+
+    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+
+  });
+ });
